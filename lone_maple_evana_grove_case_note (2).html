@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lone Maple — Subject Property Case Note</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --ink: #16150f;
+  --ink2: #38362b;
+  --ink3: #6e6a58;
+  --ink4: #a09b85;
+  --paper: #f8f5ee;
+  --paper2: #f0ece2;
+  --paper3: #e6e0d2;
+  --rule: #ccc6b5;
+  --amber: #8c5a0a;
+  --amber2: #b87314;
+  --amber-bg: #fdf3e3;
+  --amber-border: #e8c87a;
+  --red: #8b1a1a;
+  --red-bg: #fdf0f0;
+  --red-border: #d4a0a0;
+  --green: #1a5c38;
+  --green-bg: #eef7f2;
+  --green-border: #8ec4a8;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --mono: 'DM Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+  --page-max: 860px;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.65;
+  margin: 0 auto;
+  max-width: var(--page-max);
+  padding: 0;
+}
+
+/* ── Masthead ── */
+.masthead {
+  padding: 44px 52px 0;
+  border-bottom: 1px solid var(--ink);
+}
+.mast-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  gap: 24px;
+}
+.firm {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+.doc-type {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink4);
+  letter-spacing: 1px;
+  text-align: right;
+  line-height: 1.8;
+}
+.headline-block { padding-bottom: 24px; }
+.headline {
+  font-family: var(--serif);
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.headline em {
+  font-style: italic;
+  color: var(--amber);
+}
+.subhead {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--ink3);
+  letter-spacing: 0.3px;
+}
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+  margin-top: 18px;
+}
+.status-chip {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 2px;
+}
+.chip-active { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.chip-receivership { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+.chip-dark { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+.status-bar-meta {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink4);
+  margin-left: auto;
+}
+
+/* ── Body layout ── */
+.body-wrap { padding: 40px 52px 60px; }
+
+/* ── Snapshot row ── */
+.snapshot-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+.snap-cell {
+  background: var(--paper);
+  padding: 16px 18px;
+}
+.snap-label {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink4);
+  margin-bottom: 4px;
+}
+.snap-value {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.snap-value.snap-red { color: var(--red); }
+.snap-value.snap-amber { color: var(--amber2); }
+.snap-sub {
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--ink3);
+  margin-top: 2px;
+}
+
+/* ── Section header ── */
+.s-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+  margin-top: 36px;
+}
+.s-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink4);
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+.s-title {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.2px;
+}
+.s-rule { flex: 1; height: 1px; background: var(--rule); }
+
+/* ── Prose ── */
+.prose {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--ink2);
+  max-width: 700px;
+  margin-bottom: 20px;
+}
+.prose strong { font-weight: 500; color: var(--ink); }
+
+/* ── Pull quote ── */
+.pull {
+  border-left: 3px solid var(--amber-border);
+  background: var(--amber-bg);
+  padding: 14px 18px;
+  border-radius: 0 3px 3px 0;
+  margin: 20px 0;
+  font-size: 13px;
+  color: var(--amber);
+  line-height: 1.7;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+}
+.pull-plain {
+  border-left: 3px solid var(--rule);
+  background: var(--paper2);
+  padding: 14px 18px;
+  border-radius: 0 3px 3px 0;
+  margin: 20px 0;
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.7;
+}
+
+/* ── Burn table ── */
+.burn-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+.burn-cell {
+  background: var(--paper);
+  padding: 18px 16px;
+  text-align: center;
+}
+.burn-cell.highlight { background: var(--red-bg); }
+.burn-big {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--red);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+.burn-big.neutral { color: var(--ink); }
+.burn-big.good { color: var(--green); }
+.burn-label {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink4);
+  margin-bottom: 3px;
+}
+.burn-sub {
+  font-size: 11px;
+  color: var(--ink3);
+  line-height: 1.4;
+}
+
+/* ── Conflict table ── */
+.conflict-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin: 16px 0 24px;
+}
+.conflict-table thead tr {
+  border-bottom: 1.5px solid var(--ink);
+}
+.conflict-table th {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--ink4);
+  font-weight: 500;
+  text-align: left;
+  padding: 6px 12px 8px 0;
+}
+.conflict-table tbody tr {
+  border-bottom: 1px solid var(--rule);
+}
+.conflict-table tbody tr:hover { background: var(--paper2); }
+.conflict-table td {
+  padding: 10px 12px 10px 0;
+  vertical-align: top;
+  color: var(--ink2);
+  line-height: 1.55;
+}
+.conflict-table td:first-child { font-weight: 500; color: var(--ink); width: 30%; }
+.conflict-table td:last-child { color: var(--red); font-style: italic; }
+
+/* ── Compare bar ── */
+.compare-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+.compare-side {
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.compare-header {
+  padding: 10px 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.compare-header.red-head { background: var(--red-bg); color: var(--red); border-bottom: 1px solid var(--red-border); }
+.compare-header.green-head { background: var(--green-bg); color: var(--green); border-bottom: 1px solid var(--green-border); }
+.compare-rows { padding: 12px 16px; }
+.compare-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+  gap: 12px;
+  font-size: 12.5px;
+}
+.compare-row:last-child { border-bottom: none; }
+.compare-row-label { color: var(--ink3); flex: 1; }
+.compare-row-val { font-weight: 500; color: var(--ink); font-family: var(--serif); font-size: 14px; white-space: nowrap; }
+.compare-row-val.red-val { color: var(--red); }
+.compare-row-val.green-val { color: var(--green); }
+.compare-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 16px;
+  border-top: 1.5px solid var(--ink);
+  font-weight: 500;
+  font-size: 13px;
+  margin-top: 2px;
+}
+.compare-total-label { color: var(--ink3); font-family: var(--mono); font-size: 10px; letter-spacing: 0.5px; text-transform: uppercase; }
+.compare-total-val { font-family: var(--serif); font-size: 18px; font-weight: 600; }
+.compare-total-val.red-val { color: var(--red); }
+.compare-total-val.green-val { color: var(--green); }
+
+/* ── Outcome stats ── */
+.outcome-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+.outcome-cell {
+  background: var(--green-bg);
+  padding: 20px 18px;
+}
+.outcome-big {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--green);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+.outcome-label {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink4);
+  margin-bottom: 3px;
+}
+.outcome-sub { font-size: 11.5px; color: var(--ink3); line-height: 1.4; }
+
+/* ── Footer ── */
+.doc-footer {
+  border-top: 1px solid var(--rule);
+  padding: 20px 52px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.footer-left {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.footer-contact {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink3);
+  text-align: right;
+  line-height: 1.8;
+}
+.footer-contact a { color: var(--amber2); text-decoration: none; }
+.footer-confidential {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--ink4);
+  letter-spacing: 0.5px;
+  text-align: center;
+  padding: 0 52px 18px;
+}
+</style>
+</head>
+<body>
+
+<!-- ── Masthead ── -->
+<div class="masthead">
+  <div class="mast-top">
+    <div class="firm">Lone Maple Asset Management</div>
+    <div class="doc-type">
+      Engagement Case Note · DFW Portfolio — Asset C<br>
+      Confidential — For Qualified Recipients Only
+    </div>
+  </div>
+  <div class="headline-block">
+    <div class="headline">When a property goes <em>completely dark</em><br>and the clock is running.</div>
+    <div class="subhead">266 units · Plano, TX · Court-appointed receivership · Active engagement · Lone Maple advisory</div>
+  </div>
+  <div class="status-bar">
+    <span class="status-chip chip-active">Active engagement</span>
+    <span class="status-chip chip-receivership">Receivership</span>
+    <span class="status-chip chip-dark">0% occupancy · $0 revenue</span>
+    <span class="status-bar-meta">Engagement start: Dec 1, 2025 · Collin County, TX</span>
+  </div>
+</div>
+
+<!-- ── Body ── -->
+<div class="body-wrap">
+
+  <!-- Snapshot -->
+  <div class="snapshot-row">
+    <div class="snap-cell">
+      <div class="snap-label">Units</div>
+      <div class="snap-value">266</div>
+      <div class="snap-sub">Garden apartment · 958 SF avg</div>
+    </div>
+    <div class="snap-cell">
+      <div class="snap-label">Code violations</div>
+      <div class="snap-value snap-red">~1,500</div>
+      <div class="snap-sub">Over two years · All COs revoked</div>
+    </div>
+    <div class="snap-cell">
+      <div class="snap-label">Monthly lender burn</div>
+      <div class="snap-value snap-amber">$57–80K</div>
+      <div class="snap-sub">Zero revenue offset</div>
+    </div>
+    <div class="snap-cell">
+      <div class="snap-label">Stabilized exit value</div>
+      <div class="snap-value">$30–31M</div>
+      <div class="snap-sub">BPO scenario 1 · $116K/unit</div>
+    </div>
+  </div>
+
+  <!-- Situation -->
+  <div class="s-header">
+    <span class="s-num">01</span>
+    <span class="s-title">The situation</span>
+    <span class="s-rule"></span>
+  </div>
+  <div class="prose">
+    Subject Property was evacuated by the City of Plano and Collin County District Court after approximately 1,500 code violations accumulated over two years — plumbing and sewer failures, standing water, no hot water, mold, broken HVAC systems, pest infestations, unsecured vacant units, overflowing trash, and over $250,000 in unpaid water bills. All certificates of occupancy were revoked. The asset went fully dark: zero occupancy, zero revenue.
+  </div>
+  <div class="prose">
+    A court-appointed receiver took possession December 1, 2025. <strong>Lone Maple was engaged concurrently</strong> — before foreclosure concluded — to develop the city remediation plan, scope and competitively bid the capital program, and provide independent advisory and reporting to the receiver and lender. This is the correct time to engage: whoever ultimately holds the asset inherits a credible plan and an established city relationship from day one.
+  </div>
+  <div class="pull">
+    "Only naturally occurring affordable housing asset in the immediate Plano submarket. No competing product at this price point once operational. Market rents at ~$1.63 PSF versus SA distressed comps at $1.00–1.05 PSF — significantly stronger rent basis."
+  </div>
+
+  <!-- Cost of inaction -->
+  <div class="s-header">
+    <span class="s-num">02</span>
+    <span class="s-title">The cost of inaction</span>
+    <span class="s-rule"></span>
+  </div>
+  <div class="prose">
+    A dark asset is not a paused asset. Every month without certificates of occupancy, the lender is deploying cash with no revenue offset. Across four receivership draws from December 2025 to May 2026, the asset has consumed approximately <strong>$897,000</strong> in lender funds — at zero income.
+  </div>
+  <div class="burn-grid">
+    <div class="burn-cell highlight">
+      <div class="burn-label">Total drawn to date</div>
+      <div class="burn-big">~$897K</div>
+      <div class="burn-sub">Dec 2025 – May 2026 · 4 draws</div>
+    </div>
+    <div class="burn-cell highlight">
+      <div class="burn-label">Monthly burn (reduced)</div>
+      <div class="burn-big">$56K</div>
+      <div class="burn-sub">Security at 1/1 coverage</div>
+    </div>
+    <div class="burn-cell highlight">
+      <div class="burn-label">Monthly burn (peak)</div>
+      <div class="burn-big">$80K</div>
+      <div class="burn-sub">Security at 2/2 coverage</div>
+    </div>
+    <div class="burn-cell">
+      <div class="burn-label">Revenue offset</div>
+      <div class="burn-big neutral">$0</div>
+      <div class="burn-sub">Every month · No units habitable</div>
+    </div>
+  </div>
+  <div class="pull-plain">
+    Every month Lone Maple accelerates the CO restoration timeline is $57,000–$80,000 recovered. Lone Maple's monthly retainer is a fraction of a single month's carry cost.
+  </div>
+
+  <!-- Structural conflicts -->
+  <div class="s-header">
+    <span class="s-num">03</span>
+    <span class="s-title">What Lone Maple found — structural conflicts in the current oversight model</span>
+    <span class="s-rule"></span>
+  </div>
+  <div class="prose">
+    The existing receivership structure embeds construction management inside the property management agreement. The result: a single firm manages the property, manages the construction program, and self-reports performance to the receiver — with no independent check on cost, schedule, or draw accuracy.
+  </div>
+  <table class="conflict-table">
+    <thead>
+      <tr>
+        <th>Conflict</th>
+        <th>How it works</th>
+        <th>Risk to lender</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>PM and CM under one agreement</td>
+        <td>The CM agreement is Exhibit 1 inside the PM agreement. Same firm manages, builds, and reports.</td>
+        <td>No independent verification of cost, schedule, or draw accuracy. Total self-reporting.</td>
+      </tr>
+      <tr>
+        <td>Savings clause — incentive to inflate</td>
+        <td>PM keeps 20% of any project savings vs. approved budget. They also set the budget.</td>
+        <td>Direct financial incentive to inflate the budget. Every $100K of padding is worth $20K to the PM firm.</td>
+      </tr>
+      <tr>
+        <td>CM fee stacking</td>
+        <td>GC bid includes $621,272 in CM fees (10%) + $175K field supervision. PM agreement specifies additional 8% construction supervision fee.</td>
+        <td>Combined oversight cost could reach $800K–$950K on a $7.5M program.</td>
+      </tr>
+      <tr>
+        <td>ACM abatement — no independent verification</td>
+        <td>$986,300 asbestos scope procured through PM-aligned vendors. No independent scope validation or unit classification check.</td>
+        <td>ACM abatement is among the most frequently inflated scopes in distressed multifamily. Unit count discrepancies at this dollar level are material.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Model comparison -->
+  <div class="s-header">
+    <span class="s-num">04</span>
+    <span class="s-title">What changes with Lone Maple</span>
+    <span class="s-rule"></span>
+  </div>
+  <div class="compare-wrap">
+    <div class="compare-side">
+      <div class="compare-header red-head">Current integrated model — 18 months</div>
+      <div class="compare-rows">
+        <div class="compare-row">
+          <span class="compare-row-label">CM fee (embedded in GC bid)</span>
+          <span class="compare-row-val red-val">$621,272</span>
+        </div>
+        <div class="compare-row">
+          <span class="compare-row-label">Field supervision (14 months)</span>
+          <span class="compare-row-val red-val">$175,000</span>
+        </div>
+        <div class="compare-row">
+          <span class="compare-row-label">PM mgmt fee (dark asset, 18 mo)</span>
+          <span class="compare-row-val red-val">$119,700</span>
+        </div>
+        <div class="compare-row">
+          <span class="compare-row-label">Independent draw verification</span>
+          <span class="compare-row-val red-val">None</span>
+        </div>
+        <div class="compare-row">
+          <span class="compare-row-label">Savings clause</span>
+          <span class="compare-row-val red-val">PM keeps 20%</span>
+        </div>
+      </div>
+      <div class="compare-total">
+        <span class="compare-total-label">Total oversight cost</span>
+        <span class="compare-total-val red-val">$915,972+</span>
+      </div>
+    </div>
+    <div class="compare-side">
+      <div class="compare-header green-head">Lone Maple model — 18 months</div>
+      <div class="compare-rows">
+        <div class="compare-row">
+          <span class="compare-row-label">CM fee</span>
+          <span class="compare-row-val green-val">Eliminated</span>
+        </div>
+        <div class="compare-row">
+          <span class="compare-row-label">Supervision</span>
+          <span class="compare-row-val green-val">Competitively bid</span>
+        </div>
+        <div class="compare-row">
+          <span class="compare-row-label">Monthly retainer (dark asset)</span>
+          <span class="compare-row-val green-val">$15K/mo</span>
+        </div>
+        <div class="compare-row">
+          <span class="compare-row-label">Independent draw verification</span>
+          <span class="compare-row-val green-val">Every draw</span>
+        </div>
+        <div class="compare-row">
+          <span class="compare-row-label">Savings clause</span>
+          <span class="compare-row-val green-val">None</span>
+        </div>
+      </div>
+      <div class="compare-total">
+        <span class="compare-total-label">Total retainer cost</span>
+        <span class="compare-total-val green-val">$270,000</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Outcomes to date -->
+  <div class="s-header">
+    <span class="s-num">05</span>
+    <span class="s-title">Outcomes to date — Dec 2025 to Q1 2026</span>
+    <span class="s-rule"></span>
+  </div>
+  <div class="prose">
+    The engagement is active and ongoing. Capital has not yet been deployed — the work to date is the foundation that makes informed capital deployment possible.
+  </div>
+  <div class="outcome-row">
+    <div class="outcome-cell">
+      <div class="outcome-label">City relationship</div>
+      <div class="outcome-big">Est.</div>
+      <div class="outcome-sub">Direct engagement with City of Plano on CO reinstatement. No competing applicants.</div>
+    </div>
+    <div class="outcome-cell">
+      <div class="outcome-label">Security burn reduction</div>
+      <div class="outcome-big">$22K/mo</div>
+      <div class="outcome-sub">2/2 to 1/1 coverage secured. Draw 4 reflects reduction.</div>
+    </div>
+    <div class="outcome-cell">
+      <div class="outcome-label">Capital conflicts flagged</div>
+      <div class="outcome-big">$645K+</div>
+      <div class="outcome-sub">Oversight fee savings identified vs. current integrated model.</div>
+    </div>
+  </div>
+  <div class="prose" style="margin-top: 20px;">
+    Work streams completed or active: full physical assessment, city/municipal engagement, studies coordination (sewer, electrical, trip hazards), preliminary capital scoping, NOAH designation and subsidy strategy, PFC/CHDO tax exemption modeling, hold-period underwriting, and ongoing owner/receiver reporting.
+  </div>
+
+  <!-- Comparable track record -->
+  <div class="s-header">
+    <span class="s-num">06</span>
+    <span class="s-title">Comparable completed engagements — San Antonio portfolio</span>
+    <span class="s-rule"></span>
+  </div>
+  <div class="prose">
+    Subject Property is the most complex situation Lone Maple has managed. The methodology — independent advisory, competitive bidding, zero conflicts with PM or GC — was proven on two completed REO stabilizations in San Antonio in 2025.
+  </div>
+  <div class="snapshot-row" style="margin-bottom: 12px;">
+    <div class="snap-cell">
+      <div class="snap-label">Asset A · Westover Hills, SA</div>
+      <div class="snap-value">324 units</div>
+      <div class="snap-sub">Class C REO · $5.6M base building + $600K in-unit</div>
+    </div>
+    <div class="snap-cell">
+      <div class="snap-label">Occ. at engagement start</div>
+      <div class="snap-value snap-red">18%</div>
+      <div class="snap-sub">Aug 2025</div>
+    </div>
+    <div class="snap-cell">
+      <div class="snap-label">Occ. at handoff</div>
+      <div class="snap-value snap-amber">54%</div>
+      <div class="snap-sub">Physical · 60% preleased</div>
+    </div>
+    <div class="snap-cell">
+      <div class="snap-label">Capital overruns</div>
+      <div class="snap-value" style="color: var(--green)">$0</div>
+      <div class="snap-sub">100% on budget · All 6 phases</div>
+    </div>
+  </div>
+  <div class="snapshot-row">
+    <div class="snap-cell">
+      <div class="snap-label">Asset B · North SA</div>
+      <div class="snap-value">276 units</div>
+      <div class="snap-sub">Class C REO · $5.0M base building + $400K in-unit</div>
+    </div>
+    <div class="snap-cell">
+      <div class="snap-label">Occ. at engagement start</div>
+      <div class="snap-value snap-red">16%</div>
+      <div class="snap-sub">Aug 2025</div>
+    </div>
+    <div class="snap-cell">
+      <div class="snap-label">Occ. at handoff</div>
+      <div class="snap-value snap-amber">49%</div>
+      <div class="snap-sub">Physical · 53% preleased</div>
+    </div>
+    <div class="snap-cell">
+      <div class="snap-label">Capital overruns</div>
+      <div class="snap-value" style="color: var(--green)">$0</div>
+      <div class="snap-sub">100% on budget · All 5 phases</div>
+    </div>
+  </div>
+  <div class="pull-plain" style="margin-top: 20px;">
+    On both assets: 50% of original tenancy evicted in the first 120 days concurrent with active leasing. Delinquency-clean rent roll established from scratch. $2.0M+ and $3.2M+ in construction draws each verified with full lien waiver documentation under Lone Maple oversight. No overruns on any closed scope.
+  </div>
+
+</div>
+
+<!-- ── Footer ── -->
+<div class="doc-footer">
+  <div class="footer-left">Lone Maple Asset Management</div>
+  <div class="footer-contact">
+    Sasha Gray · Managing Partner<br>
+    210.300.1557 · <a href="mailto:sasha.gray@lonemapleassetmgmt.com">sasha.gray@lonemapleassetmgmt.com</a> · <a href="https://www.lonemapleassetmgmt.com">lonemapleassetmgmt.com</a>
+  </div>
+</div>
+<div class="footer-confidential">Confidential — For Qualified Recipients Only · Lone Maple Asset Management · 2026</div>
+
+</body>
+</html>
